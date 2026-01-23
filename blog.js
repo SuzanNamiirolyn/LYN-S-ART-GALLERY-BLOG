@@ -711,3 +711,32 @@ function showToast(message, type = 'success') {
         setTimeout(() => toast.remove(), 300);
     }, 3000);
 }
+
+// ===== SCROLL ANIMATION HANDLER =====
+function initializeScrollAnimations() {
+    const animatedElements = document.querySelectorAll('.scroll-animate');
+    
+    // Create Intersection Observer to trigger animations
+    const observer = new IntersectionObserver((entries) => {
+        entries.forEach(entry => {
+            if (entry.isIntersecting) {
+                entry.target.classList.add('animate-in');
+                observer.unobserve(entry.target);
+            }
+        });
+    }, {
+        threshold: 0.1,
+        rootMargin: '0px 0px -100px 0px'
+    });
+    
+    // Observe all animated elements
+    animatedElements.forEach(element => {
+        observer.observe(element);
+    });
+}
+
+// Initialize scroll animations when DOM is ready
+document.addEventListener('DOMContentLoaded', function() {
+    initializeScrollAnimations();
+});
+

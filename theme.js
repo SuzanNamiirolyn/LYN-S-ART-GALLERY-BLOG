@@ -61,27 +61,28 @@ function setTheme(theme) {
 function updateThemeIcon(theme) {
     const themeIcon = document.getElementById('theme-icon');
     const themeText = document.getElementById('theme-text');
+    const themeContainer = document.querySelector('.theme-icon-container');
     
     if (themeIcon && themeText) {
+        // Add rotation animation
+        if (themeContainer) {
+            themeContainer.style.animation = 'none';
+            setTimeout(() => {
+                themeContainer.style.animation = 'rotateIcon 0.6s cubic-bezier(0.25, 0.46, 0.45, 0.94)';
+            }, 10);
+        }
+        
         if (theme === 'dark') {
-            // Dark theme: Sun icon (like in your image)
+            // Dark theme: Sun icon (Light mode button)
             themeIcon.className = 'fas fa-sun';
             themeText.textContent = 'Light';
-            
-            // Add sun-like glow effect
             themeIcon.style.color = '#ffffff';
-            themeIcon.style.textShadow = '0 0 10px rgba(255, 255, 255, 1)';
-            themeIcon.style.transition = 'all 0.5s ease';
             
         } else {
-            // Light theme: Moon icon (like in your image)
+            // Light theme: Moon icon (Dark mode button)
             themeIcon.className = 'fas fa-moon';
             themeText.textContent = 'Dark';
-            
-            // Moon styling
             themeIcon.style.color = '#ffffff';
-            themeIcon.style.textShadow = 'none';
-            themeIcon.style.transition = 'all 0.5s ease';
         }
     }
 }

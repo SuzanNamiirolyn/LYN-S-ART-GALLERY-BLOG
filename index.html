@@ -1,6 +1,5 @@
 <!DOCTYPE html>
 <html>
-
 <head>
     <meta charset="UTF-8">
     <meta http-equiv="X-UA-Compatible" content="IE=edge">
@@ -11,11 +10,9 @@
         integrity="sha384-k6RqeWeci5ZR/Lv4MR0sA0FfDOMt23cez/3paNdF+e4x5l5d1z5a6b6c7b6c7b6" crossorigin="anonymous">
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
     <link rel="stylesheet" href="style.css">
-    <link rel="stylesheet" href="login.css">
 </head>
 
 <body>
-
     <!-- Enhanced Navigation Bar -->
     <header id="home">
         <nav class="navbar">
@@ -34,14 +31,16 @@
                         <a href="#shop" class="nav-link">Shop</a>
                     </div>
 
-        <!-- Theme toggle button with this -->
-<div class="nav-action-item theme-toggle" onclick="toggleTheme()">
-    <i class="fas fa-moon" id="theme-icon"></i>
-    <span id="theme-text">Dark</span>
+        <!-- Theme toggle button -->
+<div class="nav-action-item theme-toggle" onclick="toggleTheme()" title="Toggle Light/Dark Mode">
+    <div class="theme-icon-container">
+        <i class="fas fa-sun" id="theme-icon"></i>
+    </div>
+    <span id="theme-text">Light</span>
 </div>
 
+                <!-- Shopping Cart Dropdown -->
                     <div class="nav-actions">
-                        <!-- Shopping Cart Dropdown -->
                         <div class="dropdown">
                             <div class="nav-action-item">
                                 <i class="fas fa-shopping-cart"></i>
@@ -66,32 +65,6 @@
                                 </div>
                             </div>
                         </div>
-                    </div>
-
-    <!-- Hours Dropdown -->
-                    <div class="nav-action-item dropdown">
-                        <i class="far fa-clock"></i>
-                        <span>Hours</span>
-                        <div class="dropdown-content">
-                            <div class="dropdown-header">
-                                <h3>Business Hours</h3>
-                            </div>
-                            <ul class="hours-list">
-                                <li>
-                                    <span>Mon - Fri</span>
-                                    <span>10:00 AM - 6:00 PM</span>
-                                </li>
-                                <li>
-                                    <span>Saturday</span>
-                                    <span>11:00 AM - 8:00 PM</span>
-                                </li>
-                                <li>
-                                    <span>Sunday</span>
-                                    <span>12:00 PM - 5:00 PM</span>
-                                </li>
-                            </ul>
-                        </div>
-                    </div>
                 </div>
             </div>
         </nav>
@@ -109,15 +82,14 @@
     </header>
 
     <!-- Design Section -->
-    <section class="design" id="design">
+    <section class="design scroll-animate fade-in-up" id="design">
         <div class="container">
             <div class="title">
                 <h2>Recent Art Pieces & Design</h2>
                 <p>Explore the latest art pieces and design trends that inspire creativity and innovation.</p>
             </div>
             <div class="design-content">
-                <!-- Design items remain the same -->
-                <div class="design-item">
+                <div class="design-item scroll-animate fade-in-up">
                     <div class="design-img">
                         <img src="images/6.jpg" alt="Modern Art Trends">
                     </div>
@@ -145,7 +117,7 @@
                         <p>My portfolio includes acrylics, watercolors, digital illustration, and mixed media.</p>
                     </div>
                 </div>
-                <div class="design-item">
+                <div class="design-item scroll-animate fade-in-up">
                     <div class="design-img">
                         <img src="images/u.jpg" alt="Inspiration">
                     </div>
@@ -154,7 +126,7 @@
                         <p>My inspiration comes from everyday life, nature, and culture.</p>
                     </div>
                 </div>
-                <div class="design-item">
+                <div class="design-item scroll-animate fade-in-up">
                     <div class="design-img">
                         <img src="images/x.jpeg" alt="Gallery Highlights">
                     </div>
@@ -163,7 +135,7 @@
                         <p>Browse some of my favorite works that have been exhibited in local galleries.</p>
                     </div>
                 </div>
-                <div class="design-item">
+                <div class="design-item scroll-animate fade-in-up">
                     <div class="design-img">
                         <img src="images/collage.webp" alt="Mixed Media Collage">
                     </div>
@@ -177,7 +149,7 @@
     </section>
 
     <!-- ===== BLOG SECTION ===== -->
-    <section class="blog" id="blog">
+    <section class="blog scroll-animate slide-in-left" id="blog">
         <div class="container">
             <div class="title">
                 <h2>Latest Blog Posts</h2>
@@ -185,95 +157,73 @@
             </div>
             <div class="blog-content">
                 <!-- Blog Post 1 -->
-                <div class="blog-item">
+                <div class="blog-item scroll-animate fade-in-up">
                     <div class="blog-img">
                         <img src="images/blue.jpg" alt="The Evolution of Contemporary Art">
                         <span>Art & Culture</span>
                     </div>
                     <div class="blog-text">
-                        <h3>The Evolution of Contemporary Art</h3>
-                        <p>Explore how contemporary art has evolved over the years and its impact on modern society.
-                            From the early 20th century avant-garde movements that challenged traditional artistic
-                            conventions to today's digital art revolution, contemporary art continues to push boundaries
-                            and redefine what constitutes artistic expression.</p>
+                        <h3 onclick="openBlogModal('The Evolution of Contemporary Art', 'Explore how contemporary art has evolved over the years and its impact on modern society. From the early 20th century avant-garde movements that challenged traditional artistic conventions to todays digital art revolution, contemporary art continues to push boundaries and redefine what constitutes artistic expression.', 'June 25, 2025', 'Art & Culture')" style="cursor: pointer;">The Evolution of Contemporary Art</h3>
                         <span class="blog-date">Posted on: June 25, 2025</span>
                     </div>
                 </div>
 
                 <!-- Blog Post 2 -->
-                <div class="blog-item">
+                <div class="blog-item scroll-animate fade-in-up">
                     <div class="blog-img">
                         <img src="images/a.jpg" alt="Understanding Abstract Art">
                         <span>Art & Design</span>
                     </div>
                     <div class="blog-text">
-                        <h3>Understanding Abstract Art</h3>
-                        <p>Dive into the world of abstract art and discover its significance in the art community.This
-                            artistic approach emerged as a radical departure from traditional representation, offering
-                            artists new ways to express complex ideas and emotions without being constrained by visual
-                            reality.</p>
+                        <h3 onclick="openBlogModal('Understanding Abstract Art', 'Dive into the world of abstract art and discover its significance in the art community. This artistic approach emerged as a radical departure from traditional representation, offering artists new ways to express complex ideas and emotions without being constrained by visual reality.', 'June 20, 2025', 'Art & Design')" style="cursor: pointer;">Understanding Abstract Art</h3>
                         <span class="blog-date">Posted on: June 20, 2025</span>
                     </div>
                 </div>
 
                 <!-- Blog Post 3 -->
-                <div class="blog-item">
+                <div class="blog-item scroll-animate fade-in-up">
                     <div class="blog-img">
                         <img src="images/tech3.jpeg" alt="Art and Technology">
                         <span>Art & Technology</span>
                     </div>
                     <div class="blog-text">
-                        <h3>The Intersection of Art and Technology</h3>
-                        <p>How technology is transforming the way we create and experience art in the digital age. From
-                            digital painting and 3D printing to virtual reality exhibitions and AI-generated art,
-                            technology is opening new frontiers for artistic expression and making art more accessible
-                            than ever before.</p>
+                        <h3 onclick="openBlogModal('The Intersection of Art and Technology', 'How technology is transforming the way we create and experience art in the digital age. From digital painting and 3D printing to virtual reality exhibitions and AI-generated art, technology is opening new frontiers for artistic expression and making art more accessible than ever before.', 'June 15, 2025', 'Art & Technology')" style="cursor: pointer;">The Intersection of Art and Technology</h3>
                         <span class="blog-date">Posted on: June 15, 2025</span>
                     </div>
                 </div>
 
                 <!-- Blog Post 4 -->
-                <div class="blog-item">
+                <div class="blog-item scroll-animate fade-in-up">
                     <div class="blog-img">
                         <img src="images/historical mov.webp" alt="Art Movements">
                         <span>Art & History</span>
                     </div>
                     <div class="blog-text">
-                        <h3>The Influence of Art Movements</h3>
-                        <p>Explore the major art movements that have shaped the history of art and their lasting impact.
-                            From Renaissance humanism to Impressionism's focus on light, and from Surrealism's
-                            exploration of the unconscious to Pop Art's celebration of popular culture, each movement
-                            reflects its time while influencing future generations of artists.</p>
+                        <h3 onclick="openBlogModal('The Influence of Art Movements', 'Explore the major art movements that have shaped the history of art and their lasting impact. From Renaissance humanism to Impressionism focus on light and from Surrealism exploration of the unconscious to Pop Art celebration of popular culture, each movement reflects its time while influencing future generations of artists.', 'June 10, 2025', 'Art & History')" style="cursor: pointer;">The Influence of Art Movements</h3>
                         <span class="blog-date">Posted on: June 10, 2025</span>
                     </div>
                 </div>
 
                 <!-- Blog Post 5 -->
-                <div class="blog-item">
+                <div class="blog-item scroll-animate fade-in-up">
                     <div class="blog-img">
                         <img src="images/5.jpg" alt="Floral Art">
                         <span>Nature & Art</span>
                     </div>
                     <div class="blog-text">
-                        <h3>The Beauty of Floral Art</h3>
-                        <p>Discover how flowers inspire artists and bring color to creative works across all mediums.
-                            Floral art has been a constant source of inspiration throughout art history, symbolizing
-                            everything from beauty and transience to love and renewal.</p>
+                        <h3 onclick="openBlogModal('The Beauty of Floral Art', 'Discover how flowers inspire artists and bring color to creative works across all mediums. Floral art has been a constant source of inspiration throughout art history, symbolizing everything from beauty and transience to love and renewal.', 'July 2, 2025', 'Nature & Art')" style="cursor: pointer;">The Beauty of Floral Art</h3>
                         <span class="blog-date">Posted on: July 2, 2025</span>
                     </div>
                 </div>
 
                 <!-- Blog Post 6 -->
-                <div class="blog-item">
+                <div class="blog-item scroll-animate fade-in-up">
                     <div class="blog-img">
                         <img src="images/8.webp" alt="Portrait Art">
                         <span>Portraits</span>
                     </div>
                     <div class="blog-text">
-                        <h3>Expressing Emotion Through Portraits</h3>
-                        <p>Explore the techniques artists use to convey deep emotion and personality in portrait art.
-                            Beyond physical likeness, portrait artists capture the essence of their subjects through
-                            careful attention to expression, composition, and technique.</p>
+                        <h3 onclick="openBlogModal('Expressing Emotion Through Portraits', 'Explore the techniques artists use to convey deep emotion and personality in portrait art. Beyond physical likeness, portrait artists capture the essence of their subjects through careful attention to expression, composition, and technique.', 'July 5, 2025', 'Portraits')" style="cursor: pointer;">Expressing Emotion Through Portraits</h3>
                         <span class="blog-date">Posted on: July 5, 2025</span>
                     </div>
                 </div>
@@ -282,7 +232,7 @@
     </section>
 
     <!-- ===== SHOP SECTION ===== -->
-    <section class="shop" id="shop">
+    <section class="shop scroll-animate fade-in-down" id="shop">
         <div class="container">
             <div class="title">
                 <h2>Art Shop</h2>
@@ -291,7 +241,7 @@
 
             <div class="shop-content">
                 <!-- Product 1 -->
-                <div class="shop-item" data-category="paintings">
+                <div class="shop-item scroll-animate fade-in-up" data-category="paintings">
                     <div class="shop-img">
                         <img src="images/blue.jpg" alt="Abstract Blue Painting">
                         <div class="art-badge">Bestseller</div>
@@ -308,7 +258,7 @@
                 </div>
 
                 <!-- Product 2 -->
-                <div class="shop-item" data-category="paintings">
+                <div class="shop-item scroll-animate fade-in-up" data-category="paintings">
                     <div class="shop-img">
                         <img src="images/a.jpg" alt="Modern Art Piece">
                         <div class="art-badge">New</div>
@@ -325,7 +275,7 @@
                 </div>
 
                 <!-- Product 3 -->
-                <div class="shop-item" data-category="prints">
+                <div class="shop-item scroll-animate fade-in-up" data-category="prints">
                     <div class="shop-img">
                         <img src="images/digital art.webp" alt="Digital Art Print">
                         <div class="art-badge">Limited</div>
@@ -342,7 +292,7 @@
                 </div>
 
                 <!-- Product 4 -->
-                <div class="shop-item" data-category="photography">
+                <div class="shop-item scroll-animate fade-in-up" data-category="photography">
                     <div class="shop-img">
                         <img src="images/mov6.jpg" alt="Art Movement Photography">
                         <div class="art-badge">Exclusive</div>
@@ -359,7 +309,7 @@
                 </div>
 
                 <!-- Product 5 -->
-                <div class="shop-item" data-category="paintings">
+                <div class="shop-item scroll-animate fade-in-up" data-category="paintings">
                     <div class="shop-img">
                         <img src="images/flower.jpg" alt="Floral Art Painting">
                         <div class="art-badge">Popular</div>
@@ -376,7 +326,7 @@
                 </div>
 
                 <!-- Product 6 -->
-                <div class="shop-item" data-category="sculptures">
+                <div class="shop-item scroll-animate fade-in-up" data-category="sculptures">
                     <div class="shop-img">
                         <img src="images/8.webp" alt="Portrait Sculpture">
                         <div class="art-badge">Unique</div>
@@ -395,9 +345,8 @@
         </div>
     </section>
 
-
     <!-- ===== ABOUT SECTION ===== -->
-<section class="about" id="about">
+<section class="about scroll-animate slide-in-right" id="about">
     <div class="container">
         <div class="title">
             <h2>About The Artist & Team</h2>
@@ -406,6 +355,27 @@
         <div class="about-content">
             <div class="about-image">
                 <img src="images/IMG_0025.JPG" alt="Lyn Sue">
+                <!-- Business Hours -->
+                <div class="business-hours">
+                    <div class="hours-header">
+                        <i class="far fa-clock"></i>
+                        <h3>Business Hours</h3>
+                    </div>
+                    <ul class="hours-list">
+                        <li>
+                            <span>Mon - Fri</span>
+                            <span>10:00 AM - 6:00 PM</span>
+                        </li>
+                        <li>
+                            <span>Saturday</span>
+                            <span>11:00 AM - 8:00 PM</span>
+                        </li>
+                        <li>
+                            <span>Sunday</span>
+                            <span>12:00 PM - 5:00 PM</span>
+                        </li>
+                    </ul>
+                </div>
             </div>
             <div class="about-text">
                 <h3>Lyn Sue</h3>
@@ -415,51 +385,51 @@
                     art.</p>
 
                 <div class="about-details">
-                    <div class="detail-item">
+                    <div class="detail-item scroll-animate slide-in-left">
                         <h4>🎨 Background</h4>
                         <p>Started exploring art at a young age, experimenting with painting, illustration, and
                             digital design.</p>
                     </div>
-                    <div class="detail-item">
+                    <div class="detail-item scroll-animate slide-in-left">
                         <h4>🖌️ Mediums</h4>
                         <p>Acrylics, watercolors, digital illustration, mixed media, and sculpture.</p>
                     </div>
-                    <div class="detail-item">
+                    <div class="detail-item scroll-animate slide-in-left">
                         <h4>💫 Inspiration</h4>
                         <p>Everyday life, nature, culture, and the emotions of people around me.</p>
                     </div>
-                    <div class="detail-item">
+                    <div class="detail-item scroll-animate slide-in-left">
                         <h4>🏆 Achievements</h4>
                         <p>Exhibited in local galleries, collaborated with artists, and taught art workshops.</p>
                     </div>
                 </div>
 
-                <!-- ===== TEAM SECTION ADDED HERE ===== -->
+                <!-- ===== TEAM SECTION ===== -->
                 <div class="team-section">
                     <h4>Meet Our Team</h4>
                     <p class="team-subtitle">These are the creative minds behind Lyn's Art Gallery Blog</p>
                     
                     <div class="team-grid">
-                        <div class="team-member">
+                        <div class="team-member scroll-animate zoom-in">
                             <img src="images/ash.jpeg" alt="Asha">
                             <h5>Asha</h5>
                             <p class="team-role"><strong>Manager & Artist</strong></p>
                             <p>Asha oversees gallery operations while creating her own mixed media and digital illustrations
                                 that feature in our exhibitions.</p>
                         </div>
-                        <div class="team-member">
+                        <div class="team-member scroll-animate zoom-in">
                             <img src="images/Alestair.jpeg" alt="Alestair">
                             <h5>Alestair</h5>
                             <p class="team-role"><strong>Gallery Curator</strong></p>
                             <p>Alestair curates exhibitions and manages gallery events with a keen eye for detail.</p>
                         </div>
-                        <div class="team-member">
+                        <div class="team-member scroll-animate zoom-in">
                             <img src="images/author.jpeg" alt="Sophia">
                             <h5>Sophia</h5>
                             <p class="team-role"><strong>Social Media Manager</strong></p>
                             <p>Sophia manages the gallery's online presence and builds our vibrant art community.</p>
                         </div>
-                        <div class="team-member">
+                        <div class="team-member scroll-animate zoom-in">
                             <img src="images/liam.jpeg" alt="Liam">
                             <h5>Liam</h5>
                             <p class="team-role"><strong>Art Instructor</strong></p>
@@ -474,38 +444,101 @@
                     <p>To inspire creativity, encourage self-expression, and connect with fellow art lovers through
                         meaningful artwork and shared experiences.</p>
                 </div>
-
-                <div class="contact-info">
-    <h4>📧 Let's Connect</h4>
-    <p>Have questions or want to collaborate? Reach out!</p>
-    
-    <div class="contact-buttons">
-        <a href="mailto:lynartgalleryblog160@gmail.com" class="contact-btn">
-            <i class="fas fa-envelope"></i>
-            Email
-        </a>
-        
-        <a href="https://www.instagram.com/lyns_art_gallery_blog?igsh=bHB4cjg4MW53NnZn&utm_source=qr"
-           class="contact-btn instagram" target="_blank">
-            <i class="fab fa-instagram"></i>
-            Instagram
-        </a>
-        
-        <a href="https://www.tiktok.com/@lyn.art.gallery.blog"
-           class="contact-btn tiktok" target="_blank">
-            <i class="fab fa-tiktok"></i>
-            TikTok
-        </a>
-    </div>
-</div>
             </div>
         </div>
     </div>
 </section>
 
-    </div>
-    </section>
+    <!-- ===== TESTIMONIALS SECTION ===== -->
+    <section class="testimonials scroll-animate zoom-in" id="testimonials">
+        <div class="container">
+            <div class="testimonials-header">
+                <h2>Our Clients Speak Highly</h2>
+                <p>Hear directly from those who have experienced the impact of our artwork and gallery services</p>
+            </div>
+            
+            <div class="testimonials-grid">
+                <!-- Testimonial 1 -->
+                <div class="testimonial-card scroll-animate zoom-in">
+                    <div class="stars">
+                        <i class="fas fa-star"></i>
+                        <i class="fas fa-star"></i>
+                        <i class="fas fa-star"></i>
+                        <i class="fas fa-star"></i>
+                        <i class="fas fa-star-half-alt"></i>
+                    </div>
+                    <p class="testimonial-text">"The artistry and attention to detail in every piece is extraordinary. Lyn's gallery has completely transformed my space and brought so much joy to my home. Highly recommend!"</p>
+                    <div class="testimonial-author">
+                        <img src="images/sarah.jpeg" alt="Iryn Peace">
+                        <div>
+                            <h4>Sarah Chen</h4>
+                            <p>Art Collector</p>
+                        </div>
+                    </div>
+                </div>
 
+                <!-- Testimonial 2 -->
+                <div class="testimonial-card scroll-animate zoom-in">
+                    <div class="stars">
+                        <i class="fas fa-star"></i>
+                        <i class="fas fa-star"></i>
+                        <i class="fas fa-star"></i>
+                        <i class="fas fa-star"></i>
+                        <i class="fas fa-star"></i>
+                    </div>
+                    <p class="testimonial-text">"Working with Lyn's Art Gallery was an absolute pleasure. Their vision and creativity brought my interior design project to life in ways I couldn't have imagined."</p>
+                    <div class="testimonial-author">
+                        <img src="images/marcus.jpeg" alt="Marcus Johnson">
+                        <div>
+                            <h4>Marcus Johnson</h4>
+                            <p>Interior Designer</p>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Testimonial 3 -->
+                <div class="testimonial-card scroll-animate zoom-in">
+                    <div class="stars">
+                        <i class="fas fa-star"></i>
+                        <i class="fas fa-star"></i>
+                        <i class="fas fa-star"></i>
+                        <i class="fas fa-star"></i>
+                        <i class="fas fa-star"></i>
+                    </div>
+                    <p class="testimonial-text">"The gallery's art workshops have been life-changing. Lyn and the team are incredibly passionate educators who inspire creativity in everyone around them."</p>
+                    <div class="testimonial-author">
+                        <img src="images/Emma.jpeg" alt="Emma Rodriguez">
+                        <div>
+                            <h4>Emma Rodriguez</h4>
+                            <p>Art Student</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+</section>
+    <!-- ===== LET'S CONNECT SECTION ===== -->
+    <section class="contact" id="contact">
+        <div class="container">
+            <div class="contact-info">
+                <h4>📧 Let's Connect</h4>
+                <p>Have questions or want to collaborate? Reach out!</p>
+    
+                <div class="contact-buttons">
+                    <a href="mailto:lynartgalleryblog160@gmail.com" class="contact-btn">
+                        <i class="fas fa-envelope"></i> Email</a>
+
+                    <a href="https://www.instagram.com/lyns_art_gallery_blog?igsh=bHB4cjg4MW53NnZn&utm_source=qr"
+                    class="contact-btn instagram" target="_blank">
+                        <i class="fab fa-instagram"></i> Instagram</a>
+        
+                    <a href="https://www.tiktok.com/@lyn.art.gallery.blog"
+                    class="contact-btn tiktok" target="_blank">
+                        <i class="fab fa-tiktok"></i>  TikTok</a>
+                </div>
+            </div>
+        </div>
+    </section>
     <!-- Checkout Modal -->
     <div id="checkout-modal" class="modal">
         <div class="modal-content large">
@@ -614,6 +647,19 @@
         </div>
     </div>
 
+    <!-- Blog Post Modal -->
+    <div id="blog-modal" class="modal">
+        <div class="modal-content">
+            <span class="close-btn" onclick="closeBlogModal()">&times;</span>
+            <h2 id="blog-modal-title">Blog Post</h2>
+            <div class="blog-modal-content">
+                <span id="blog-modal-category" class="blog-category-tag"></span>
+                <p id="blog-modal-text"></p>
+                <span id="blog-modal-date" class="blog-date"></span>
+            </div>
+        </div>
+    </div>
+
     <!-- Toast Container -->
     <div id="toast" class="toast"></div>
 
@@ -621,6 +667,11 @@
     <footer>
         <span>Lyn's Art Gallery Blog &copy; 2025. All rights reserved.</span>
     </footer>
+
+    <!-- Back to Top Button -->
+    <button id="backToTopBtn" class="back-to-top" onclick="scrollToTop()">
+        <i class="fas fa-arrow-up"></i>
+    </button>
 
     <script src="cart.js"></script>
     <script src="theme.js"></script>
@@ -631,6 +682,86 @@
         })();
     </script>
 
-</body>
+    <!-- Blog Modal Functions -->
+    <script>
+        function openBlogModal(title, content, date, category) {
+            const modal = document.getElementById('blog-modal');
+            document.getElementById('blog-modal-title').textContent = title;
+            document.getElementById('blog-modal-text').textContent = content;
+            document.getElementById('blog-modal-date').textContent = 'Posted on: ' + date;
+            document.getElementById('blog-modal-category').textContent = category;
+            modal.classList.add('active');
+            modal.style.display = 'flex';
+        }
 
+        function closeBlogModal() {
+            const modal = document.getElementById('blog-modal');
+            modal.classList.remove('active');
+            modal.style.display = 'none';
+        }
+
+        // Close modal when clicking outside of it
+        window.onclick = function(event) {
+            const blogModal = document.getElementById('blog-modal');
+            if (event.target === blogModal) {
+                closeBlogModal();
+            }
+        }
+
+        /* ===== SCROLL ANIMATIONS ===== */
+        // Initialize Intersection Observer for scroll animations
+        const observerOptions = {
+            threshold: 0.1,
+            rootMargin: '0px 0px -50px 0px'
+        };
+
+        const observer = new IntersectionObserver((entries) => {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) {
+                    entry.target.classList.add('animate-in');
+                    observer.unobserve(entry.target);
+                }
+            });
+        }, observerOptions);
+
+        // Observe all scroll-animate elements
+        document.querySelectorAll('.scroll-animate').forEach(element => {
+            observer.observe(element);
+            
+            // Add click animation
+            element.addEventListener('click', function(e) {
+                // Prevent animation trigger on links/buttons inside
+                if (e.target.tagName === 'A' || e.target.tagName === 'BUTTON') {
+                    return;
+                }
+                
+                // Trigger animation on click
+                if (!this.classList.contains('animate-in')) {
+                    this.classList.add('animate-in');
+                }
+            });
+        });
+
+        /* ===== BACK TO TOP BUTTON ===== */
+        const backToTopBtn = document.getElementById('backToTopBtn');
+
+        // Show/hide button on scroll
+        window.addEventListener('scroll', function() {
+            if (window.scrollY > 300) {
+                backToTopBtn.classList.add('show');
+            } else {
+                backToTopBtn.classList.remove('show');
+            }
+        });
+
+        // Smooth scroll to top
+        function scrollToTop() {
+            window.scrollTo({
+                top: 0,
+                behavior: 'smooth'
+            });
+        }
+    </script>
+
+</body>
 </html>
