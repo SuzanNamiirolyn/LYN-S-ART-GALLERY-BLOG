@@ -1,0 +1,767 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <meta charset="UTF-8">
+    <meta http-equiv="X-UA-Compatible" content="IE=edge">
+    <title>LYN'S ART GALLERY BLOG</title>
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <!-- font-awesome icon -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css"
+        integrity="sha384-k6RqeWeci5ZR/Lv4MR0sA0FfDOMt23cez/3paNdF+e4x5l5d1z5a6b6c7b6c7b6" crossorigin="anonymous">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+    <!-- Enhanced Navigation Bar -->
+    <header id="home">
+        <nav class="navbar">
+            <div class="container">
+                <a href="#" class="navbar-brand">
+                    <img src="images/logo1.jpg" alt="Lyn's Art Gallery Logo" class="logo-img">
+                    Lyn's Art Gallery
+                </a>
+
+                <div class="navbar-nav">
+                    <div class="nav-links">
+                        <a href="#home" class="nav-link">Home</a>
+                        <a href="#about" class="nav-link">About</a>
+                        <a href="#design" class="nav-link">Design</a>
+                        <a href="#blog" class="nav-link">Blog</a>
+                        <a href="#shop" class="nav-link">Shop</a>
+                    </div>
+
+        <!-- Theme toggle button -->
+<div class="nav-action-item theme-toggle" onclick="toggleTheme()" title="Toggle Light/Dark Mode">
+    <div class="theme-icon-container">
+        <i class="fas fa-sun" id="theme-icon"></i>
+    </div>
+    <span id="theme-text">Light</span>
+</div>
+
+                <!-- Shopping Cart Dropdown -->
+                    <div class="nav-actions">
+                        <div class="dropdown">
+                            <div class="nav-action-item">
+                                <i class="fas fa-shopping-cart"></i>
+                                <span>Cart</span>
+                                <div class="cart-count">0</div>
+                            </div>
+                            <div class="dropdown-content cart-dropdown">
+                                <div class="dropdown-header">
+                                    <h3>Your Cart</h3>
+                                </div>
+                                <div class="cart-items">
+                                    <p style="text-align: center; color: #666; padding: 2rem;">Your cart is empty</p>
+                                </div>
+                                <div class="cart-total">
+                                    <span>Total:</span>
+                                    <span>$0.00</span>
+                                </div>
+                                <div class="cart-actions">
+                                    <button class="btn-secondary" onclick="closeCartDropdown()">Continue
+                                        Shopping</button>
+                                    <button class="btn-primary" onclick="proceedToCheckout()">Checkout</button>
+                                </div>
+                            </div>
+                        </div>
+                </div>
+            </div>
+        </nav>
+
+            
+        <!-- Banner Section -->
+        <div class="banner" id="home">
+            <div class="container">
+                <div class="banner-content">
+                    <h1 class="banner-title">Welcome to Lyn's Art Gallery Blog</h1>
+                    <p class="banner-subtitle">!Where Creativity Meets Expression!</p>
+                </div>
+            </div>
+        </div>
+    </header>
+
+    <!-- Design Section -->
+    <section class="design scroll-animate fade-in-up" id="design">
+        <div class="container">
+            <div class="title">
+                <h2>Recent Art Pieces & Design</h2>
+                <p>Explore the latest art pieces and design trends that inspire creativity and innovation.</p>
+            </div>
+            <div class="design-content">
+                <div class="design-item scroll-animate fade-in-up">
+                    <div class="design-img">
+                        <img src="images/6.jpg" alt="Modern Art Trends">
+                    </div>
+                    <div class="design-title">
+                        <h3>Modern Art Trends</h3>
+                        <p>Discover the latest trends in modern art and how they are shaping the future of creativity.
+                        </p>
+                    </div>
+                </div>
+                <div class="design-item">
+                    <div class="design-img">
+                        <img src="images/r.jpg" alt="Creative Process">
+                    </div>
+                    <div class="design-title">
+                        <h3>Creative Process</h3>
+                        <p>Take a behind-the-scenes look at how I create my artwork.</p>
+                    </div>
+                </div>
+                <div class="design-item">
+                    <div class="design-img">
+                        <img src="images/9.webp" alt="Featured Mediums">
+                    </div>
+                    <div class="design-title">
+                        <h3>Featured Mediums</h3>
+                        <p>My portfolio includes acrylics, watercolors, digital illustration, and mixed media.</p>
+                    </div>
+                </div>
+                <div class="design-item scroll-animate fade-in-up">
+                    <div class="design-img">
+                        <img src="images/u.jpg" alt="Inspiration">
+                    </div>
+                    <div class="design-title">
+                        <h3>Inspiration</h3>
+                        <p>My inspiration comes from everyday life, nature, and culture.</p>
+                    </div>
+                </div>
+                <div class="design-item scroll-animate fade-in-up">
+                    <div class="design-img">
+                        <img src="images/x.jpeg" alt="Gallery Highlights">
+                    </div>
+                    <div class="design-title">
+                        <h3>Gallery Highlights</h3>
+                        <p>Browse some of my favorite works that have been exhibited in local galleries.</p>
+                    </div>
+                </div>
+                <div class="design-item scroll-animate fade-in-up">
+                    <div class="design-img">
+                        <img src="images/collage.webp" alt="Mixed Media Collage">
+                    </div>
+                    <div class="design-title">
+                        <h3>Mixed Media Collage</h3>
+                        <p>This piece combines paper, paint, and digital elements to create a vibrant collage.</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ===== BLOG SECTION ===== -->
+    <section class="blog scroll-animate slide-in-left" id="blog">
+        <div class="container">
+            <div class="title">
+                <h2>Latest Blog Posts</h2>
+                <p>Stay updated with the latest insights, trends, and discussions in the art world.</p>
+            </div>
+            <div class="blog-content">
+                <!-- Blog Post 1 -->
+                <div class="blog-item scroll-animate fade-in-up">
+                    <div class="blog-img">
+                        <img src="images/blue.jpg" alt="The Evolution of Contemporary Art">
+                        <span>Art & Culture</span>
+                    </div>
+                    <div class="blog-text">
+                        <h3 onclick="openBlogModal('The Evolution of Contemporary Art', 'Explore how contemporary art has evolved over the years and its impact on modern society. From the early 20th century avant-garde movements that challenged traditional artistic conventions to todays digital art revolution, contemporary art continues to push boundaries and redefine what constitutes artistic expression.', 'June 25, 2025', 'Art & Culture')" style="cursor: pointer;">The Evolution of Contemporary Art</h3>
+                        <span class="blog-date">Posted on: June 25, 2025</span>
+                    </div>
+                </div>
+
+                <!-- Blog Post 2 -->
+                <div class="blog-item scroll-animate fade-in-up">
+                    <div class="blog-img">
+                        <img src="images/a.jpg" alt="Understanding Abstract Art">
+                        <span>Art & Design</span>
+                    </div>
+                    <div class="blog-text">
+                        <h3 onclick="openBlogModal('Understanding Abstract Art', 'Dive into the world of abstract art and discover its significance in the art community. This artistic approach emerged as a radical departure from traditional representation, offering artists new ways to express complex ideas and emotions without being constrained by visual reality.', 'June 20, 2025', 'Art & Design')" style="cursor: pointer;">Understanding Abstract Art</h3>
+                        <span class="blog-date">Posted on: June 20, 2025</span>
+                    </div>
+                </div>
+
+                <!-- Blog Post 3 -->
+                <div class="blog-item scroll-animate fade-in-up">
+                    <div class="blog-img">
+                        <img src="images/tech3.jpeg" alt="Art and Technology">
+                        <span>Art & Technology</span>
+                    </div>
+                    <div class="blog-text">
+                        <h3 onclick="openBlogModal('The Intersection of Art and Technology', 'How technology is transforming the way we create and experience art in the digital age. From digital painting and 3D printing to virtual reality exhibitions and AI-generated art, technology is opening new frontiers for artistic expression and making art more accessible than ever before.', 'June 15, 2025', 'Art & Technology')" style="cursor: pointer;">The Intersection of Art and Technology</h3>
+                        <span class="blog-date">Posted on: June 15, 2025</span>
+                    </div>
+                </div>
+
+                <!-- Blog Post 4 -->
+                <div class="blog-item scroll-animate fade-in-up">
+                    <div class="blog-img">
+                        <img src="images/historical mov.webp" alt="Art Movements">
+                        <span>Art & History</span>
+                    </div>
+                    <div class="blog-text">
+                        <h3 onclick="openBlogModal('The Influence of Art Movements', 'Explore the major art movements that have shaped the history of art and their lasting impact. From Renaissance humanism to Impressionism focus on light and from Surrealism exploration of the unconscious to Pop Art celebration of popular culture, each movement reflects its time while influencing future generations of artists.', 'June 10, 2025', 'Art & History')" style="cursor: pointer;">The Influence of Art Movements</h3>
+                        <span class="blog-date">Posted on: June 10, 2025</span>
+                    </div>
+                </div>
+
+                <!-- Blog Post 5 -->
+                <div class="blog-item scroll-animate fade-in-up">
+                    <div class="blog-img">
+                        <img src="images/5.jpg" alt="Floral Art">
+                        <span>Nature & Art</span>
+                    </div>
+                    <div class="blog-text">
+                        <h3 onclick="openBlogModal('The Beauty of Floral Art', 'Discover how flowers inspire artists and bring color to creative works across all mediums. Floral art has been a constant source of inspiration throughout art history, symbolizing everything from beauty and transience to love and renewal.', 'July 2, 2025', 'Nature & Art')" style="cursor: pointer;">The Beauty of Floral Art</h3>
+                        <span class="blog-date">Posted on: July 2, 2025</span>
+                    </div>
+                </div>
+
+                <!-- Blog Post 6 -->
+                <div class="blog-item scroll-animate fade-in-up">
+                    <div class="blog-img">
+                        <img src="images/8.webp" alt="Portrait Art">
+                        <span>Portraits</span>
+                    </div>
+                    <div class="blog-text">
+                        <h3 onclick="openBlogModal('Expressing Emotion Through Portraits', 'Explore the techniques artists use to convey deep emotion and personality in portrait art. Beyond physical likeness, portrait artists capture the essence of their subjects through careful attention to expression, composition, and technique.', 'July 5, 2025', 'Portraits')" style="cursor: pointer;">Expressing Emotion Through Portraits</h3>
+                        <span class="blog-date">Posted on: July 5, 2025</span>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ===== SHOP SECTION ===== -->
+    <section class="shop scroll-animate fade-in-down" id="shop">
+        <div class="container">
+            <div class="title">
+                <h2>Art Shop</h2>
+                <p>Discover unique artworks for your collection</p>
+            </div>
+
+            <div class="shop-content">
+                <!-- Product 1 -->
+                <div class="shop-item scroll-animate fade-in-up" data-category="paintings">
+                    <div class="shop-img">
+                        <img src="images/blue.jpg" alt="Abstract Blue Painting">
+                        <div class="art-badge">Bestseller</div>
+                    </div>
+                    <div class="shop-info">
+                        <h3>Abstract Blue Harmony</h3>
+                        <p>Contemporary abstract painting with deep blue tones and textured finish</p>
+                        <div class="shop-meta">
+                            <div class="price">$299.99</div>
+                            <div class="size">24" x 36"</div>
+                        </div>
+                        <button class="add-to-cart">Add to Cart</button>
+                    </div>
+                </div>
+
+                <!-- Product 2 -->
+                <div class="shop-item scroll-animate fade-in-up" data-category="paintings">
+                    <div class="shop-img">
+                        <img src="images/a.jpg" alt="Modern Art Piece">
+                        <div class="art-badge">New</div>
+                    </div>
+                    <div class="shop-info">
+                        <h3>Modern Expression</h3>
+                        <p>Vibrant modern art piece showcasing bold colors and dynamic composition</p>
+                        <div class="shop-meta">
+                            <div class="price">$459.99</div>
+                            <div class="size">30" x 40"</div>
+                        </div>
+                        <button class="add-to-cart">Add to Cart</button>
+                    </div>
+                </div>
+
+                <!-- Product 3 -->
+                <div class="shop-item scroll-animate fade-in-up" data-category="prints">
+                    <div class="shop-img">
+                        <img src="images/digital art.webp" alt="Digital Art Print">
+                        <div class="art-badge">Limited</div>
+                    </div>
+                    <div class="shop-info">
+                        <h3>Digital Fusion Print</h3>
+                        <p>High-quality digital art print combining technology and traditional art forms</p>
+                        <div class="shop-meta">
+                            <div class="price">$149.99</div>
+                            <div class="size">18" x 24"</div>
+                        </div>
+                        <button class="add-to-cart">Add to Cart</button>
+                    </div>
+                </div>
+
+                <!-- Product 4 -->
+                <div class="shop-item scroll-animate fade-in-up" data-category="photography">
+                    <div class="shop-img">
+                        <img src="images/mov6.jpg" alt="Art Movement Photography">
+                        <div class="art-badge">Exclusive</div>
+                    </div>
+                    <div class="shop-info">
+                        <h3>Urban Movement</h3>
+                        <p>Limited edition photography capturing the essence of modern urban art movements</p>
+                        <div class="shop-meta">
+                            <div class="price">$199.99</div>
+                            <div class="size">16" x 20"</div>
+                        </div>
+                        <button class="add-to-cart">Add to Cart</button>
+                    </div>
+                </div>
+
+                <!-- Product 5 -->
+                <div class="shop-item scroll-animate fade-in-up" data-category="paintings">
+                    <div class="shop-img">
+                        <img src="images/flower.jpg" alt="Floral Art Painting">
+                        <div class="art-badge">Popular</div>
+                    </div>
+                    <div class="shop-info">
+                        <h3>Floral Symphony</h3>
+                        <p>Beautiful floral art painting with vibrant colors and delicate brushwork</p>
+                        <div class="shop-meta">
+                            <div class="price">$349.99</div>
+                            <div class="size">20" x 30"</div>
+                        </div>
+                        <button class="add-to-cart">Add to Cart</button>
+                    </div>
+                </div>
+
+                <!-- Product 6 -->
+                <div class="shop-item scroll-animate fade-in-up" data-category="sculptures">
+                    <div class="shop-img">
+                        <img src="images/8.webp" alt="Portrait Sculpture">
+                        <div class="art-badge">Unique</div>
+                    </div>
+                    <div class="shop-info">
+                        <h3>Emotional Portrait</h3>
+                        <p>Handcrafted sculpture capturing deep emotion and human expression</p>
+                        <div class="shop-meta">
+                            <div class="price">$599.99</div>
+                            <div class="size">12" Tall</div>
+                        </div>
+                        <button class="add-to-cart">Add to Cart</button>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ===== ABOUT SECTION ===== -->
+<section class="about scroll-animate slide-in-right" id="about">
+    <div class="container">
+        <div class="title">
+            <h2>About The Artist & Team</h2>
+            <p>Get to know the creative mind behind the artwork and the team that makes it all happen</p>
+        </div>
+        <div class="about-content">
+            <div class="about-image">
+                <img src="images/IMG_0025.JPG" alt="Lyn Sue">
+                <!-- Business Hours -->
+                <div class="business-hours">
+                    <div class="hours-header">
+                        <i class="far fa-clock"></i>
+                        <h3>Business Hours</h3>
+                    </div>
+                    <ul class="hours-list">
+                        <li>
+                            <span>Mon - Fri</span>
+                            <span>10:00 AM - 6:00 PM</span>
+                        </li>
+                        <li>
+                            <span>Saturday</span>
+                            <span>11:00 AM - 8:00 PM</span>
+                        </li>
+                        <li>
+                            <span>Sunday</span>
+                            <span>12:00 PM - 5:00 PM</span>
+                        </li>
+                    </ul>
+                </div>
+            </div>
+            <div class="about-text">
+                <h3>Lyn Sue</h3>
+                <p class="tagline">Art is my passion</p>
+                <p>Lyn Sue is an artist and designer with a passion for creating unique pieces that inspire and
+                    evoke emotions. Through my blog, I share my experiences, insights, and the stories behind my
+                    art.</p>
+
+                <div class="about-details">
+                    <div class="detail-item scroll-animate slide-in-left">
+                        <h4>🎨 Background</h4>
+                        <p>Started exploring art at a young age, experimenting with painting, illustration, and
+                            digital design.</p>
+                    </div>
+                    <div class="detail-item scroll-animate slide-in-left">
+                        <h4>🖌️ Mediums</h4>
+                        <p>Acrylics, watercolors, digital illustration, mixed media, and sculpture.</p>
+                    </div>
+                    <div class="detail-item scroll-animate slide-in-left">
+                        <h4>💫 Inspiration</h4>
+                        <p>Everyday life, nature, culture, and the emotions of people around me.</p>
+                    </div>
+                    <div class="detail-item scroll-animate slide-in-left">
+                        <h4>🏆 Achievements</h4>
+                        <p>Exhibited in local galleries, collaborated with artists, and taught art workshops.</p>
+                    </div>
+                </div>
+
+                <!-- ===== TEAM SECTION ===== -->
+                <div class="team-section">
+                    <h4>Meet Our Team</h4>
+                    <p class="team-subtitle">These are the creative minds behind Lyn's Art Gallery Blog</p>
+                    
+                    <div class="team-grid">
+                        <div class="team-member scroll-animate zoom-in">
+                            <img src="images/ash.jpeg" alt="Asha">
+                            <h5>Asha</h5>
+                            <p class="team-role"><strong>Manager & Artist</strong></p>
+                            <p>Asha oversees gallery operations while creating her own mixed media and digital illustrations
+                                that feature in our exhibitions.</p>
+                        </div>
+                        <div class="team-member scroll-animate zoom-in">
+                            <img src="images/Alestair.jpeg" alt="Alestair">
+                            <h5>Alestair</h5>
+                            <p class="team-role"><strong>Gallery Curator</strong></p>
+                            <p>Alestair curates exhibitions and manages gallery events with a keen eye for detail.</p>
+                        </div>
+                        <div class="team-member scroll-animate zoom-in">
+                            <img src="images/author.jpeg" alt="Sophia">
+                            <h5>Sophia</h5>
+                            <p class="team-role"><strong>Social Media Manager</strong></p>
+                            <p>Sophia manages the gallery's online presence and builds our vibrant art community.</p>
+                        </div>
+                        <div class="team-member scroll-animate zoom-in">
+                            <img src="images/liam.jpeg" alt="Liam">
+                            <h5>Liam</h5>
+                            <p class="team-role"><strong>Art Instructor</strong></p>
+                            <p>Liam leads our art workshops, sharing his expertise in painting and sculpture with
+                                aspiring artists.</p>
+                    </div>
+                </div>
+                </div>
+
+                <div class="mission-statement">
+                    <h4>Our Mission</h4>
+                    <p>To inspire creativity, encourage self-expression, and connect with fellow art lovers through
+                        meaningful artwork and shared experiences.</p>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+
+    <!-- ===== TESTIMONIALS SECTION ===== -->
+    <section class="testimonials scroll-animate zoom-in" id="testimonials">
+        <div class="container">
+            <div class="testimonials-header">
+                <h2>Our Clients Speak Highly</h2>
+                <p>Hear directly from those who have experienced the impact of our artwork and gallery services</p>
+            </div>
+            
+            <div class="testimonials-grid">
+                <!-- Testimonial 1 -->
+                <div class="testimonial-card scroll-animate zoom-in">
+                    <div class="stars">
+                        <i class="fas fa-star"></i>
+                        <i class="fas fa-star"></i>
+                        <i class="fas fa-star"></i>
+                        <i class="fas fa-star"></i>
+                        <i class="fas fa-star-half-alt"></i>
+                    </div>
+                    <p class="testimonial-text">"The artistry and attention to detail in every piece is extraordinary. Lyn's gallery has completely transformed my space and brought so much joy to my home. Highly recommend!"</p>
+                    <div class="testimonial-author">
+                        <img src="images/sarah.jpeg" alt="Iryn Peace">
+                        <div>
+                            <h4>Sarah Chen</h4>
+                            <p>Art Collector</p>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Testimonial 2 -->
+                <div class="testimonial-card scroll-animate zoom-in">
+                    <div class="stars">
+                        <i class="fas fa-star"></i>
+                        <i class="fas fa-star"></i>
+                        <i class="fas fa-star"></i>
+                        <i class="fas fa-star"></i>
+                        <i class="fas fa-star"></i>
+                    </div>
+                    <p class="testimonial-text">"Working with Lyn's Art Gallery was an absolute pleasure. Their vision and creativity brought my interior design project to life in ways I couldn't have imagined."</p>
+                    <div class="testimonial-author">
+                        <img src="images/marcus.jpeg" alt="Marcus Johnson">
+                        <div>
+                            <h4>Marcus Johnson</h4>
+                            <p>Interior Designer</p>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Testimonial 3 -->
+                <div class="testimonial-card scroll-animate zoom-in">
+                    <div class="stars">
+                        <i class="fas fa-star"></i>
+                        <i class="fas fa-star"></i>
+                        <i class="fas fa-star"></i>
+                        <i class="fas fa-star"></i>
+                        <i class="fas fa-star"></i>
+                    </div>
+                    <p class="testimonial-text">"The gallery's art workshops have been life-changing. Lyn and the team are incredibly passionate educators who inspire creativity in everyone around them."</p>
+                    <div class="testimonial-author">
+                        <img src="images/Emma.jpeg" alt="Emma Rodriguez">
+                        <div>
+                            <h4>Emma Rodriguez</h4>
+                            <p>Art Student</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+</section>
+    <!-- ===== LET'S CONNECT SECTION ===== -->
+    <section class="contact" id="contact">
+        <div class="container">
+            <div class="contact-info">
+                <h4>📧 Let's Connect</h4>
+                <p>Have questions or want to collaborate? Reach out!</p>
+    
+                <div class="contact-buttons">
+                    <a href="mailto:lynartgalleryblog160@gmail.com" class="contact-btn">
+                        <i class="fas fa-envelope"></i> Email</a>
+
+                    <a href="https://www.instagram.com/lyns_art_gallery_blog?igsh=bHB4cjg4MW53NnZn&utm_source=qr"
+                    class="contact-btn instagram" target="_blank">
+                        <i class="fab fa-instagram"></i> Instagram</a>
+        
+                    <a href="https://www.tiktok.com/@lyn.art.gallery.blog"
+                    class="contact-btn tiktok" target="_blank">
+                        <i class="fab fa-tiktok"></i>  TikTok</a>
+                </div>
+            </div>
+        </div>
+    </section>
+    <!-- Checkout Modal -->
+    <div id="checkout-modal" class="modal">
+        <div class="modal-content large">
+            <span class="close-btn" onclick="closeCheckout()">&times;</span>
+            <h2>Checkout</h2>
+            <div class="checkout-content">
+                <div class="checkout-form">
+                    <h3>Shipping Information</h3>
+                    <form id="checkout-form">
+                        <div class="form-group">
+                            <label for="full-name">Full Name</label>
+                            <input type="text" id="full-name" required>
+                        </div>
+                        <div class="form-row">
+                            <div class="form-group">
+                                <label for="email">Email</label>
+                                <input type="email" id="checkout-email" required>
+                            </div>
+                            <div class="form-group">
+                                <label for="phone">Phone</label>
+                                <input type="tel" id="phone" required>
+                            </div>
+                        </div>
+                        <div class="form-group">
+                            <label for="address">Address</label>
+                            <input type="text" id="address" required>
+                        </div>
+                        <div class="form-row">
+                            <div class="form-group">
+                                <label for="city">City</label>
+                                <input type="text" id="city" required>
+                            </div>
+                            <div class="form-group">
+                                <label for="zip">ZIP Code</label>
+                                <input type="text" id="zip" required>
+                            </div>
+                        </div>
+
+                        <h3>Delivery Method</h3>
+                        <div class="delivery-methods">
+                            <label class="delivery-option">
+                                <input type="radio" name="delivery" value="standard" checked>
+                                <span class="delivery-info">
+                                    <strong>Standard Shipping</strong>
+                                    <span>5-7 business days • $8.99</span>
+                                </span>
+                            </label>
+                            <label class="delivery-option">
+                                <input type="radio" name="delivery" value="express">
+                                <span class="delivery-info">
+                                    <strong>Express Shipping</strong>
+                                    <span>2-3 business days • $15.99</span>
+                                </span>
+                            </label>
+                            <label class="delivery-option">
+                                <input type="radio" name="delivery" value="pickup">
+                                <span class="delivery-info">
+                                    <strong>Gallery Pickup</strong>
+                                    <span>Free • Ready in 24 hours</span>
+                                </span>
+                            </label>
+                        </div>
+
+                        <button type="submit" class="btn-primary">Place Order</button>
+                    </form>
+                </div>
+
+                <div class="order-summary">
+                    <h3>Order Summary</h3>
+                    <div id="checkout-items"></div>
+                    <div class="order-totals">
+                        <div class="total-row">
+                            <span>Subtotal:</span>
+                            <span id="summary-subtotal">$0.00</span>
+                        </div>
+                        <div class="total-row">
+                            <span>Shipping:</span>
+                            <span id="summary-shipping">$0.00</span>
+                        </div>
+                        <div class="total-row grand-total">
+                            <span>Total:</span>
+                            <span id="summary-total">$0.00</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Order Confirmation Modal -->
+    <div id="confirmation-modal" class="modal">
+        <div class="modal-content">
+            <span class="close-btn" onclick="closeConfirmation()">&times;</span>
+            <div class="confirmation-content">
+                <i class="fas fa-check-circle"></i>
+                <h2>Order Confirmed!</h2>
+                <p>Thank you for your purchase! Your order has been received.</p>
+                <div class="order-details">
+                    <p><strong>Order Number:</strong> <span id="confirmation-number">ART2025-001</span></p>
+                    <p><strong>Estimated Delivery:</strong> <span id="confirmation-delivery">5-7 business days</span>
+                    </p>
+                </div>
+                <p>You will receive a confirmation email shortly with tracking information.</p>
+                <button class="btn-primary" onclick="closeConfirmation()">Continue Shopping</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Blog Post Modal -->
+    <div id="blog-modal" class="modal">
+        <div class="modal-content">
+            <span class="close-btn" onclick="closeBlogModal()">&times;</span>
+            <h2 id="blog-modal-title">Blog Post</h2>
+            <div class="blog-modal-content">
+                <span id="blog-modal-category" class="blog-category-tag"></span>
+                <p id="blog-modal-text"></p>
+                <span id="blog-modal-date" class="blog-date"></span>
+            </div>
+        </div>
+    </div>
+
+    <!-- Toast Container -->
+    <div id="toast" class="toast"></div>
+
+    <!-- Footer -->
+    <footer>
+        <span>Lyn's Art Gallery Blog &copy; 2025. All rights reserved.</span>
+    </footer>
+
+    <!-- Back to Top Button -->
+    <button id="backToTopBtn" class="back-to-top" onclick="scrollToTop()">
+        <i class="fas fa-arrow-up"></i>
+    </button>
+
+    <script src="cart.js"></script>
+    <script src="theme.js"></script>
+    <script type="text/javascript" src="https://cdn.jsdelivr.net/npm/@emailjs/browser@3/dist/email.min.js"></script>
+    <script type="text/javascript">
+        (function () {
+            emailjs.init("user_7oGJYh1rXn6h3Y5k");
+        })();
+    </script>
+
+    <!-- Blog Modal Functions -->
+    <script>
+        function openBlogModal(title, content, date, category) {
+            const modal = document.getElementById('blog-modal');
+            document.getElementById('blog-modal-title').textContent = title;
+            document.getElementById('blog-modal-text').textContent = content;
+            document.getElementById('blog-modal-date').textContent = 'Posted on: ' + date;
+            document.getElementById('blog-modal-category').textContent = category;
+            modal.classList.add('active');
+            modal.style.display = 'flex';
+        }
+
+        function closeBlogModal() {
+            const modal = document.getElementById('blog-modal');
+            modal.classList.remove('active');
+            modal.style.display = 'none';
+        }
+
+        // Close modal when clicking outside of it
+        window.onclick = function(event) {
+            const blogModal = document.getElementById('blog-modal');
+            if (event.target === blogModal) {
+                closeBlogModal();
+            }
+        }
+
+        /* ===== SCROLL ANIMATIONS ===== */
+        // Initialize Intersection Observer for scroll animations
+        const observerOptions = {
+            threshold: 0.1,
+            rootMargin: '0px 0px -50px 0px'
+        };
+
+        const observer = new IntersectionObserver((entries) => {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) {
+                    entry.target.classList.add('animate-in');
+                    observer.unobserve(entry.target);
+                }
+            });
+        }, observerOptions);
+
+        // Observe all scroll-animate elements
+        document.querySelectorAll('.scroll-animate').forEach(element => {
+            observer.observe(element);
+            
+            // Add click animation
+            element.addEventListener('click', function(e) {
+                // Prevent animation trigger on links/buttons inside
+                if (e.target.tagName === 'A' || e.target.tagName === 'BUTTON') {
+                    return;
+                }
+                
+                // Trigger animation on click
+                if (!this.classList.contains('animate-in')) {
+                    this.classList.add('animate-in');
+                }
+            });
+        });
+
+        /* ===== BACK TO TOP BUTTON ===== */
+        const backToTopBtn = document.getElementById('backToTopBtn');
+
+        // Show/hide button on scroll
+        window.addEventListener('scroll', function() {
+            if (window.scrollY > 300) {
+                backToTopBtn.classList.add('show');
+            } else {
+                backToTopBtn.classList.remove('show');
+            }
+        });
+
+        // Smooth scroll to top
+        function scrollToTop() {
+            window.scrollTo({
+                top: 0,
+                behavior: 'smooth'
+            });
+        }
+    </script>
+
+</body>
+</html>
