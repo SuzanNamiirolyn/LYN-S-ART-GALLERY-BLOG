@@ -1,0 +1,193 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>My Profile - Lyn's Art Gallery</title>
+    <link rel="stylesheet" href="/style.css">
+</head>
+<body>
+    <header>
+        <nav class="navbar">
+            <div class="container">
+                <a href="/" class="navbar-brand">
+                    <img src="/images/logo1.jpg" alt="Lyn's Art Gallery Logo" class="logo-img">
+                    Lyn's Art Gallery
+                </a>
+                <div class="navbar-nav">
+                    <div class="nav-links">
+                        <a href="/" class="nav-link">Home</a>
+                        <a href="/#about" class="nav-link">About</a>
+                        <a href="/#design" class="nav-link">Design</a>
+                        <a href="/#blog" class="nav-link">Blog</a>
+                        <a href="/#shop" class="nav-link">Shop</a>
+                    </div>
+                    <div class="nav-actions">
+                        <div class="dropdown">
+                            <div class="nav-action-item">
+                                <i class="fas fa-shopping-cart"></i>
+                                <span>Cart</span>
+                                <div class="cart-count">0</div>
+                            </div>
+                            <div class="dropdown-content cart-dropdown">
+                                <p>Your cart is empty</p>
+                            </div>
+                        </div>
+                        <div class="user-info">
+                            <span><%= user.name %></span>
+                            <div class="user-dropdown">
+                                <a href="/profile">My Profile</a>
+                                <a href="/orders">My Orders</a>
+                                <a href="/auth/logout">Logout</a>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </nav>
+    </header>
+
+    <main class="container" style="padding: 2rem 0;">
+        <div class="profile-container">
+            <h1>My Profile</h1>
+
+            <% if (success) { %>
+                <div class="alert alert-success"><%= success %></div>
+            <% } %>
+
+            <% if (error) { %>
+                <div class="alert alert-error"><%= error %></div>
+            <% } %>
+
+            <div class="profile-grid">
+                <div class="profile-section">
+                    <h2>Personal Information</h2>
+                    <form action="/profile" method="POST" class="profile-form">
+                        <div class="form-group">
+                            <label for="name">Full Name</label>
+                            <input type="text" id="name" name="name" value="<%= user.name %>" required>
+                        </div>
+
+                        <div class="form-group">
+                            <label for="email">Email</label>
+                            <input type="email" id="email" name="email" value="<%= user.email %>" required>
+                        </div>
+
+                        <div class="form-group">
+                            <label for="phone">Phone</label>
+                            <input type="tel" id="phone" name="phone" value="<%= user.phone || '' %>">
+                        </div>
+
+                        <button type="submit" class="btn btn-primary">Update Profile</button>
+                    </form>
+                </div>
+
+                <div class="profile-section">
+                    <h2>Shipping Address</h2>
+                    <form action="/profile/address" method="POST" class="profile-form">
+                        <div class="form-row">
+                            <div class="form-group">
+                                <label for="street">Street Address</label>
+                                <input type="text" id="street" name="street" value="<%= user.shippingAddress?.street || '' %>">
+                            </div>
+                        </div>
+
+                        <div class="form-row">
+                            <div class="form-group">
+                                <label for="city">City</label>
+                                <input type="text" id="city" name="city" value="<%= user.shippingAddress?.city || '' %>">
+                            </div>
+
+                            <div class="form-group">
+                                <label for="state">State</label>
+                                <input type="text" id="state" name="state" value="<%= user.shippingAddress?.state || '' %>">
+                            </div>
+                        </div>
+
+                        <div class="form-row">
+                            <div class="form-group">
+                                <label for="zipCode">ZIP Code</label>
+                                <input type="text" id="zipCode" name="zipCode" value="<%= user.shippingAddress?.zipCode || '' %>">
+                            </div>
+
+                            <div class="form-group">
+                                <label for="country">Country</label>
+                                <input type="text" id="country" name="country" value="<%= user.shippingAddress?.country || 'US' %>">
+                            </div>
+                        </div>
+
+                        <button type="submit" class="btn btn-primary">Update Address</button>
+                    </form>
+                </div>
+
+                <div class="profile-section">
+                    <h2>Account Security</h2>
+                    <button onclick="showPasswordModal()" class="btn btn-secondary">Change Password</button>
+                    <br><br>
+                    <button onclick="showDeleteModal()" class="btn btn-danger">Delete Account</button>
+                </div>
+            </div>
+        </div>
+    </main>
+
+    <!-- Password Change Modal -->
+    <div id="passwordModal" class="modal">
+        <div class="modal-content">
+            <span class="close-btn" onclick="closePasswordModal()">&times;</span>
+            <h2>Change Password</h2>
+            <form action="/profile/password" method="POST">
+                <div class="form-group">
+                    <label for="currentPassword">Current Password</label>
+                    <input type="password" id="currentPassword" name="currentPassword" required>
+                </div>
+
+                <div class="form-group">
+                    <label for="newPassword">New Password</label>
+                    <input type="password" id="newPassword" name="newPassword" required minlength="6">
+                </div>
+
+                <div class="form-group">
+                    <label for="confirmPassword">Confirm New Password</label>
+                    <input type="password" id="confirmPassword" name="confirmPassword" required>
+                </div>
+
+                <button type="submit" class="btn btn-primary">Update Password</button>
+            </form>
+        </div>
+    </div>
+
+    <!-- Delete Account Modal -->
+    <div id="deleteModal" class="modal">
+        <div class="modal-content">
+            <span class="close-btn" onclick="closeDeleteModal()">&times;</span>
+            <h2>Delete Account</h2>
+            <p>Are you sure you want to delete your account? This action cannot be undone.</p>
+            <form action="/profile/delete" method="POST">
+                <div class="form-group">
+                    <label for="confirmDelete">Type "DELETE" to confirm</label>
+                    <input type="text" id="confirmDelete" name="confirmDelete" required>
+                </div>
+                <button type="submit" class="btn btn-danger">Delete Account</button>
+            </form>
+        </div>
+    </div>
+
+    <script>
+        function showPasswordModal() {
+            document.getElementById('passwordModal').style.display = 'block';
+        }
+
+        function closePasswordModal() {
+            document.getElementById('passwordModal').style.display = 'none';
+        }
+
+        function showDeleteModal() {
+            document.getElementById('deleteModal').style.display = 'block';
+        }
+
+        function closeDeleteModal() {
+            document.getElementById('deleteModal').style.display = 'none';
+        }
+    </script>
+</body>
+</html>

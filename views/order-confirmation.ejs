@@ -1,0 +1,75 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <meta charset="utf-8">
+    <title>Order Confirmation - Lyn's Art Gallery</title>
+    <style>
+        body { font-family: Arial, sans-serif; line-height: 1.6; color: #333; }
+        .container { max-width: 600px; margin: 0 auto; padding: 20px; }
+        .header { background: #2c3e50; color: white; padding: 20px; text-align: center; }
+        .content { padding: 20px; background: #f9f9f9; }
+        .order-details { background: white; padding: 15px; margin: 20px 0; border-radius: 5px; }
+        .item { display: flex; justify-content: space-between; padding: 10px 0; border-bottom: 1px solid #eee; }
+        .total { font-weight: bold; font-size: 18px; }
+        .footer { text-align: center; padding: 20px; color: #666; }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <div class="header">
+            <h1>Lyn's Art Gallery</h1>
+            <h2>Order Confirmation</h2>
+        </div>
+
+        <div class="content">
+            <p>Dear <%= customerName %>,</p>
+
+            <p>Thank you for your order! We're excited to send you these beautiful pieces of art.</p>
+
+            <div class="order-details">
+                <h3>Order Details</h3>
+                <p><strong>Order Number:</strong> <%= orderNumber %></p>
+                <p><strong>Order Date:</strong> <%= orderDate %></p>
+
+                <h4>Items Ordered:</h4>
+                <% items.forEach(item => { %>
+                <div class="item">
+                    <span><%= item.title %> x<%= item.quantity %></span>
+                    <span>$<%= (item.price * item.quantity).toFixed(2) %></span>
+                </div>
+                <% }); %>
+
+                <div class="item">
+                    <span>Subtotal:</span>
+                    <span>$<%= subtotal.toFixed(2) %></span>
+                </div>
+                <div class="item">
+                    <span>Shipping:</span>
+                    <span>$<%= shipping.toFixed(2) %></span>
+                </div>
+                <div class="item total">
+                    <span>Total:</span>
+                    <span>$<%= total.toFixed(2) %></span>
+                </div>
+            </div>
+
+            <h4>Shipping Address:</h4>
+            <p>
+                <%= shippingAddress.name %><br>
+                <%= shippingAddress.address %><br>
+                <%= shippingAddress.city %>, <%= shippingAddress.state %> <%= shippingAddress.zipCode %><br>
+                <%= shippingAddress.country %>
+            </p>
+
+            <p>We'll send you another email when your order ships. If you have any questions, please contact us at <a href="mailto:orders@lyngallery.com">orders@lyngallery.com</a>.</p>
+
+            <p>Thank you for supporting art!</p>
+            <p>Best regards,<br>The Lyn's Art Gallery Team</p>
+        </div>
+
+        <div class="footer">
+            <p>Lyn's Art Gallery | Bringing Art to Your Home</p>
+        </div>
+    </div>
+</body>
+</html>

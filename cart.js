@@ -1,65 +1,50 @@
 // Cart state and constants
 const CART_KEY = 'artShopCart';
 let cart = JSON.parse(localStorage.getItem(CART_KEY)) || [];
+let currentUser = null;
+let authToken = localStorage.getItem('token');
 
 // Initialize when DOM ready
 document.addEventListener('DOMContentLoaded', () => {
     initializeCart();
     setupCartEventListeners();
+    checkAuthStatus();
 });
+
+function checkAuthStatus() {
+    const token = localStorage.getItem('token');
+    if (token) {
+        authToken = token;
+        // Validate token and get user info
+        fetch('/api/auth/me', {
+            headers: {
+                'Authorization': `Bearer ${token}`
+            }
+        })
+        .then(response => response.json())
+        .then(data => {
+            if (data.success) {
+                currentUser = data.user;
+                // Load user's cart from server if they have one
+                if (data.user.cart && data.user.cart.length > 0) {
+                    cart = data.user.cart;
+                    saveCart();
+                    updateCartCount();
+                    updateCartDropdown();
+                }
+            }
+        })
+        .catch(error => {
+            console.log('Auth check failed:', error);
+            localStorage.removeItem('token');
+            authToken = null;
+        });
+    }
+}
 
 function initializeCart() {
     updateCartCount();
     updateCartDropdown();
-}
-
-// Setup event delegation and other listeners in a single place
-function setupCartEventListeners() {
-    // Delegated add-to-cart handler (works for dynamically created items)
-    document.addEventListener('click', (e) => {
-        const target = e.target;
-
-        if (target.classList.contains('add-to-cart')) {
-            addToCart(e);
-            return;
-        }
-
-        // Continue Shopping button inside cart dropdown
-        if (target.classList.contains('btn-secondary') && target.textContent.trim().toLowerCase() === 'continue shopping') {
-            closeCartDropdown();
-            return;
-        }
-
-        if (target.classList.contains('quantity-btn')) {
-            const id = target.dataset.id;
-            if (target.classList.contains('plus')) increaseQuantity(id);
-            if (target.classList.contains('minus')) decreaseQuantity(id);
-            return;
-        }
-
-        if (target.classList.contains('cart-item-remove')) {
-            const id = target.dataset.id;
-            removeFromCart(id);
-            return;
-        }
-    });
-
-    // Close-modal buttons
-    document.querySelectorAll('.close-btn').forEach(btn => {
-        btn.addEventListener('click', function() {
-            const modal = this.closest('.modal');
-            if (modal) modal.style.display = 'none';
-        });
-    });
-
-    // Add checkout form submission handler
-    const checkoutForm = document.getElementById('checkout-form');
-    if (checkoutForm) {
-        checkoutForm.addEventListener('submit', function(e) {
-            e.preventDefault();
-            processOrder();
-        });
-    }
 }
 
 function saveCart() {
@@ -191,49 +176,6 @@ function closeCartDropdown() {
     });
 }
 
-// Proceed to checkout: robustly handle modal ids used across the project
-function proceedToCheckout() {
-    if (cart.length === 0) {
-        showToast('Your cart is empty!', 'error');
-        return;
-    }
-
-    // Support both id formats (blog.js used 'checkoutModal')
-    const modal = document.getElementById('checkoutModal') || document.getElementById('checkout-modal');
-    if (modal) {
-        modal.style.display = 'block';
-        // update checkout summary if placeholders exist
-        updateCheckoutSummary();
-    } else {
-        // If no modal exists, call blog.js's showCheckoutModal if available
-        if (typeof showCheckoutModal === 'function') showCheckoutModal();
-    }
-}
-
-function updateCheckoutSummary() {
-    const subtotal = cart.reduce((total, item) => total + (item.price * item.quantity), 0);
-    const shipping = 8.99;
-    const total = subtotal + shipping;
-
-    const subtotalEl = document.getElementById('summary-subtotal');
-    const shippingEl = document.getElementById('summary-shipping');
-    const totalEl = document.getElementById('summary-total');
-
-    if (subtotalEl) subtotalEl.textContent = `$${subtotal.toFixed(2)}`;
-    if (shippingEl) shippingEl.textContent = `$${shipping.toFixed(2)}`;
-    if (totalEl) totalEl.textContent = `$${total.toFixed(2)}`;
-
-    const checkoutItems = document.getElementById('checkout-items') || document.getElementById('order-items');
-    if (checkoutItems) {
-        checkoutItems.innerHTML = cart.map(item => `
-            <div class="checkout-item">
-                <span>${item.name} x${item.quantity}</span>
-                <span>$${(item.price * item.quantity).toFixed(2)}</span>
-            </div>
-        `).join('');
-    }
-}
-
 function closeCheckout() {
     const modal = document.getElementById('checkoutModal') || document.getElementById('checkout-modal');
     if (modal) modal.style.display = 'none';
@@ -260,73 +202,21 @@ function clearCart() {
 }
 
 // Show order confirmation
-function showOrderConfirmation() {
+function showOrderConfirmation(orderNumber = 'ART2025-001', deliveryMethod = 'standard') {
     const modal = document.getElementById('confirmation-modal');
     if (modal) {
-        const orderNumber = 'ART' + Date.now().toString().slice(-6);
         document.getElementById('confirmation-number').textContent = orderNumber;
-        
+
         // Set delivery estimate
-        const shippingMethod = document.querySelector('input[name="delivery"]:checked');
         let deliveryEstimate = '5-7 business days';
-        if (shippingMethod && shippingMethod.value === 'express') {
+        if (deliveryMethod === 'express') {
             deliveryEstimate = '2-3 business days';
-        } else if (shippingMethod && shippingMethod.value === 'pickup') {
+        } else if (deliveryMethod === 'pickup') {
             deliveryEstimate = 'Ready in 24 hours for pickup';
         }
         document.getElementById('confirmation-delivery').textContent = deliveryEstimate;
-        
+
         modal.style.display = 'block';
-    }
-}
-
-// Process payment / order (UPDATED to clear cart and show confirmation)
-async function processOrder() {
-    const checkoutForm = document.getElementById('checkout-form');
-    if (!checkoutForm) return;
-
-    const formData = new FormData(checkoutForm);
-    const isValid = Array.from(formData.values()).every(value => String(value).trim() !== '');
-    if (!isValid) { showToast('Please fill in all required fields', 'error'); return; }
-
-    const submitBtn = document.querySelector('#checkout-modal .btn-primary') || document.querySelector('#checkoutModal .btn-primary');
-    if (submitBtn) { submitBtn.textContent = 'Processing...'; submitBtn.disabled = true; }
-
-    // Build simple order payload
-    const customer = {
-        name: document.getElementById('full-name')?.value || '',
-        email: document.getElementById('checkout-email')?.value || ''
-    };
-
-    const selectedDelivery = document.querySelector('input[name="delivery"]:checked');
-    const delivery = selectedDelivery ? selectedDelivery.value : 'standard';
-
-    const subtotal = cart.reduce((s, it) => s + (it.price * it.quantity), 0);
-    const shipping = delivery === 'express' ? 15.99 : (delivery === 'pickup' ? 0 : 8.99);
-    const total = subtotal + shipping;
-
-    const order = { items: cart, customer, delivery, shipping, subtotal, total };
-
-    try {
-        const resp = await fetch('/api/orders', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify(order) });
-        if (resp.ok) {
-            // CLEAR CART AFTER SUCCESSFUL ORDER
-            clearCart();
-            closeCheckout();
-            showOrderConfirmation();
-            showToast('Order placed successfully! We have emailed the order details.', 'success');
-        } else throw new Error('Server returned ' + resp.status);
-    } catch (err) {
-        console.warn('Order API not available, falling back to local simulation:', err.message);
-        setTimeout(() => {
-            // CLEAR CART EVEN IN LOCAL SIMULATION
-            clearCart();
-            closeCheckout();
-            showOrderConfirmation();
-            showToast('Order placed successfully!', 'success');
-        }, 800);
-    } finally {
-        if (submitBtn) { submitBtn.textContent = 'Place Order'; submitBtn.disabled = false; }
     }
 }
 
@@ -334,6 +224,62 @@ async function processOrder() {
 function closeConfirmation() {
     const modal = document.getElementById('confirmation-modal');
     if (modal) modal.style.display = 'none';
+}
+
+// Add this function to toggle mobile money input visibility
+function toggleMobileMoneyInput(paymentMethod) {
+    const mobileMoneyGroup = document.getElementById('mobile-money-phone-group');
+    const mobileMoneyInput = document.getElementById('mobile-money-phone');
+
+    if (paymentMethod === 'airtel' || paymentMethod === 'mtn') {
+        mobileMoneyGroup.style.display = 'block';
+        mobileMoneyInput.required = true;
+    } else {
+        mobileMoneyGroup.style.display = 'none';
+        mobileMoneyInput.required = false;
+        mobileMoneyInput.value = '';
+    }
+}
+
+// Process payment based on selected method
+async function processPayment(orderId, paymentMethod, mobileMoneyPhone = '') {
+    try {
+        let paymentData = { orderId };
+
+        // Add method-specific data
+        if (paymentMethod === 'airtel' || paymentMethod === 'mtn') {
+            paymentData.paymentDetails = { phone: mobileMoneyPhone };
+        }
+
+        const response = await fetch('/api/payments/process-payment', {
+            method: 'POST',
+            headers: {
+                'Content-Type': 'application/json',
+                ...(authToken && { 'Authorization': `Bearer ${authToken}` })
+            },
+            body: JSON.stringify(paymentData)
+        });
+
+        const result = await response.json();
+
+        if (response.ok && result.success) {
+            // Clear cart after successful payment
+            clearCart();
+
+            // Close checkout modal
+            closeCheckout();
+
+            // Show success message
+            showOrderConfirmation(result.data.orderNumber || 'ART2025-001', 'standard');
+
+            showToast('Payment processed successfully!', 'success');
+        } else {
+            throw new Error(result.message || 'Payment failed');
+        }
+    } catch (error) {
+        console.error('Payment processing error:', error);
+        showToast(error.message || 'Payment failed. Please try again.', 'error');
+    }
 }
 
 // Expose global functions the HTML uses, but don't overwrite existing globals from other scripts

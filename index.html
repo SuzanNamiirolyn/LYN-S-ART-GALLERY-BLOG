@@ -65,6 +65,22 @@
                                 </div>
                             </div>
                         </div>
+
+                        <!-- User Account Section -->
+                        <div id="user-section" class="nav-action-item user-section" style="display: none;">
+                            <i class="fas fa-user"></i>
+                            <span id="user-name">User</span>
+                            <div class="user-dropdown">
+                                <a href="#" onclick="viewProfile()">My Profile</a>
+                                <a href="#" onclick="logout()">Logout</a>
+                            </div>
+                        </div>
+
+                        <!-- Login Button -->
+                        <div id="login-btn" class="nav-action-item" onclick="openLoginModal()">
+                            <i class="fas fa-sign-in-alt"></i>
+                            <span>Login</span>
+                        </div>
                 </div>
             </div>
         </nav>
@@ -602,6 +618,65 @@
                             </label>
                         </div>
 
+                        <h3>Payment Method</h3>
+                        <div class="payment-methods">
+                            <label class="payment-option">
+                                <input type="radio" name="payment-method" value="stripe" checked>
+                                <span class="payment-info">
+                                    <i class="fab fa-cc-visa"></i>
+                                    <strong>Credit/Debit Card</strong>
+                                    <span>Secure payment via Stripe</span>
+                                </span>
+                            </label>
+                            <label class="payment-option">
+                                <input type="radio" name="payment-method" value="paypal">
+                                <span class="payment-info">
+                                    <i class="fab fa-paypal"></i>
+                                    <strong>PayPal</strong>
+                                    <span>Pay with your PayPal account</span>
+                                </span>
+                            </label>
+                            <label class="payment-option">
+                                <input type="radio" name="payment-method" value="airtel">
+                                <span class="payment-info">
+                                    <i class="fas fa-mobile-alt"></i>
+                                    <strong>Airtel Money</strong>
+                                    <span>Mobile money payment</span>
+                                </span>
+                            </label>
+                            <label class="payment-option">
+                                <input type="radio" name="payment-method" value="mtn">
+                                <span class="payment-info">
+                                    <i class="fas fa-mobile-alt"></i>
+                                    <strong>MTN Money</strong>
+                                    <span>Mobile money payment</span>
+                                </span>
+                            </label>
+                            <label class="payment-option">
+                                <input type="radio" name="payment-method" value="bank_transfer">
+                                <span class="payment-info">
+                                    <i class="fas fa-university"></i>
+                                    <strong>Bank Transfer</strong>
+                                    <span>Direct bank transfer</span>
+                                </span>
+                            </label>
+                            <label class="payment-option">
+                                <input type="radio" name="payment-method" value="cod">
+                                <span class="payment-info">
+                                    <i class="fas fa-hand-holding-usd"></i>
+                                    <strong>Cash on Delivery</strong>
+                                    <span>Pay when you receive</span>
+                                </span>
+                            </label>
+                        </div>
+
+                        <!-- Mobile Money Phone Input (hidden by default) -->
+                        <div class="form-group mobile-money-input" id="mobile-money-phone-group" style="display: none;">
+                            <label for="mobile-money-phone">Phone Number</label>
+                            <input type="tel" id="mobile-money-phone" placeholder="Enter your mobile money number">
+                            <small class="form-help">Enter the phone number linked to your mobile money account</small>
+                        </div>
+
                         <button type="submit" class="btn-primary">Place Order</button>
                     </form>
                 </div>
@@ -660,6 +735,56 @@
         </div>
     </div>
 
+    <!-- Login Modal -->
+    <div id="login-modal" class="modal">
+        <div class="modal-content">
+            <span class="close-btn" onclick="closeLoginModal()">&times;</span>
+            <div class="auth-tabs">
+                <button class="auth-tab active" onclick="showLoginForm()">Login</button>
+                <button class="auth-tab" onclick="showRegisterForm()">Register</button>
+            </div>
+            
+            <!-- Login Form -->
+            <div id="login-form" class="auth-form">
+                <h2>Login to Your Account</h2>
+                <form id="loginForm">
+                    <div class="form-group">
+                        <label for="login-email">Email</label>
+                        <input type="email" id="login-email" required>
+                    </div>
+                    <div class="form-group">
+                        <label for="login-password">Password</label>
+                        <input type="password" id="login-password" required>
+                    </div>
+                    <button type="submit" class="btn-primary">Login</button>
+                </form>
+                <div id="login-message" class="auth-message"></div>
+            </div>
+            
+            <!-- Register Form -->
+            <div id="register-form" class="auth-form" style="display: none;">
+                <h2>Create Your Account</h2>
+                <form id="registerForm">
+                    <div class="form-group">
+                        <label for="register-name">Full Name</label>
+                        <input type="text" id="register-name" required>
+                    </div>
+                    <div class="form-group">
+                        <label for="register-email">Email</label>
+                        <input type="email" id="register-email" required>
+                    </div>
+                    <div class="form-group">
+                        <label for="register-password">Password</label>
+                        <input type="password" id="register-password" required minlength="6">
+                        <small>Password must be at least 6 characters</small>
+                    </div>
+                    <button type="submit" class="btn-primary">Register</button>
+                </form>
+                <div id="register-message" class="auth-message"></div>
+            </div>
+        </div>
+    </div>
+
     <!-- Toast Container -->
     <div id="toast" class="toast"></div>
 
@@ -675,6 +800,7 @@
 
     <script src="cart.js"></script>
     <script src="theme.js"></script>
+    <script src="auth.js"></script>
     <script type="text/javascript" src="https://cdn.jsdelivr.net/npm/@emailjs/browser@3/dist/email.min.js"></script>
     <script type="text/javascript">
         (function () {
